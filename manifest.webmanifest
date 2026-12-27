@@ -1,0 +1,9 @@
+{
+  "name": "STUDIO X PRO",
+  "short_name": "STUDIO X",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "icons": []
+}

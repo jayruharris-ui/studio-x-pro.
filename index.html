@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<meta name="description" content="STUDIO X PRO — make beats, record vocals and build tracks in your browser.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>STUDIO X PRO</title>
+<style>
+:root{--bg:#090d14;--panel:#111925;--panel2:#172231;--line:#263447;--text:#edf4ff;--muted:#8fa2b9;--cyan:#5de1e6;--violet:#a78bfa;--orange:#ffad5c;--green:#71e2a3;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c2b40 0,#090d14 48%);color:var(--text);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#1a2635;border-radius:9px;padding:9px 12px}button:active{transform:translateY(1px)}button.primary{background:linear-gradient(135deg,#1b9ca8,#5b6de0);border:0;color:#fff;font-weight:750}button.record{color:#ff9da5;border-color:#783e4a}button.active{border-color:var(--cyan);box-shadow:0 0 0 1px #5de1e655 inset;color:var(--cyan)}button:disabled{opacity:.4;cursor:not-allowed}
+input[type=range]{accent-color:var(--cyan);width:100%}input[type=text],input[type=number],select{background:#0b121c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(12px,3vw,28px);border-bottom:1px solid #263447aa;position:sticky;top:0;z-index:5;background:#090d14ed;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#7a6cf0);display:grid;place-items:center;color:#071018;font-weight:1000}.brand b{letter-spacing:1.7px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.header-actions{display:flex;gap:7px;align-items:center}.status{color:var(--muted);font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1500px;margin:auto;padding:14px;display:grid;gap:12px}
+.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:13px}.transport .spacer{flex:1}.bpm{display:flex;align-items:center;gap:8px}.bpm input{width:74px}.time{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:800;min-width:72px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:1px 0}.tabs button{white-space:nowrap;background:#101824}.tabs button.active{background:#18313a}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:start}.mainpanel,.sidepanel,.panel{background:linear-gradient(180deg,#121c29,#0f1722);border:1px solid var(--line);border-radius:13px;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);gap:8px}.panel-head h2{font-size:12px;letter-spacing:1.4px;margin:0}.panel-body{padding:12px}
+.track-head{display:grid;grid-template-columns:150px minmax(450px,1fr);gap:8px;padding:7px 10px;color:var(--muted);font-size:10px;letter-spacing:1px;border-bottom:1px solid var(--line)}.ruler{display:grid;grid-template-columns:repeat(8,1fr);text-align:center}
+.track{display:grid;grid-template-columns:150px minmax(450px,1fr);gap:8px;padding:7px 10px;border-bottom:1px solid #26344788;min-height:66px}.track.selected{background:#5de1e60d}.track-info{display:flex;flex-direction:column;gap:6px;min-width:0}.track-name{width:100%;font-weight:750;background:#0b121c}.track-controls{display:flex;gap:4px}.mini{padding:4px 7px;font-size:10px}.track-lane{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;min-height:50px;background:repeating-linear-gradient(90deg,#ffffff05 0 calc(12.5% - 1px),#ffffff17 calc(12.5% - 1px) 12.5%);border-radius:7px;overflow:hidden}.clip{position:absolute;top:5px;height:40px;border-radius:6px;padding:5px 7px;font-size:10px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#081018;box-shadow:0 3px 12px #0005}
+.inspector{padding:12px;background:#0b121c;border-top:1px solid var(--line)}.inspector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.control label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.control output{float:right;color:var(--cyan)}
+.sidepanel{position:sticky;top:76px}.side-section{padding:12px;border-bottom:1px solid var(--line)}.side-section h3{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin:0 0 9px}.side-section p{color:var(--muted);font-size:11px;margin:6px 0}.side-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.side-buttons button{font-size:11px}
+.step-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}.step{padding:0;height:46px;border-radius:6px;background:#202c3b;font-size:10px;color:#9fb0c4}.step:nth-child(4n+1){border-left:2px solid #71869f}.step.on{background:var(--orange);color:#10141b;border-color:var(--orange);font-weight:900}.drum-row{display:grid;grid-template-columns:75px minmax(0,1fr);gap:9px;align-items:center;margin:9px 0}.drum-row strong{font-size:11px}
+.mixer{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.channel{background:#0b121c;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center}.meter{height:105px;width:13px;margin:9px auto;background:#1b2a37;border-radius:8px;position:relative;overflow:hidden}.meter-fill{position:absolute;bottom:0;left:0;right:0;height:65%;background:linear-gradient(0deg,#44c78b,#d7d76c,#ed825e);border-radius:8px}.channel input[type=range]{writing-mode:vertical-lr;direction:rtl;height:105px;width:25px}
+.piano{overflow:auto}.piano-grid{display:grid;grid-template-columns:45px repeat(16, minmax(27px,1fr));min-width:500px}.key-label,.piano-cell{height:27px;border:1px solid #263447;font-size:9px;display:grid;place-items:center}.key-label{background:#192638;color:#aebbd0}.piano-cell{background:#0d1520;padding:0;border-radius:0}.piano-cell.on{background:var(--violet)}
+.file-list{display:grid;gap:7px}.file-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b121c;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:11px}
+footer{color:#64778d;text-align:center;font-size:10px;padding:14px}
+.hidden{display:none!important}.hint{color:var(--muted);font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#213449;border:1px solid #45617b;padding:10px 14px;border-radius:10px;z-index:20;box-shadow:0 8px 30px #0008}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.sidepanel{position:static}.track-head,.track{grid-template-columns:105px minmax(450px,1fr)}.track-name{font-size:11px}.track-info{width:100px}.track-scroll{overflow-x:auto}.sidepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side-section{border-right:1px solid var(--line)}}
+@media(max-width:560px){header{padding:10px}.status{display:none}main{padding:8px}.transport{gap:6px}.transport button{padding:8px 10px}.workspace{gap:8px}.sidepanel{grid-template-columns:1fr}.inspector-grid{grid-template-columns:1fr 1fr}.track-head,.track{grid-template-columns:92px minmax(450px,1fr);padding-left:7px;padding-right:7px}.track-info{width:88px}.brand b{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">X</div><div><b>STUDIO X PRO</b><small>WEB MUSIC WORKSTATION</small></div></div>
+ <div class="header-actions"><span class="status" id="status">Ready · Local session</span><button id="saveBtn">Save</button><button class="primary" id="exportProjectBtn">Export</button></div>
+</header>
+<main>
+ <section class="transport">
+  <button id="stopBtn" title="Stop">■</button><button class="primary" id="playBtn">▶ Play</button><button class="record" id="recordBtn">● Record</button>
+  <span class="time" id="clock">00:00.0</span><span class="spacer"></span>
+  <div class="bpm"><label for="bpm">BPM</label><input id="bpm" type="number" min="40" max="240" value="140"><button id="tapBtn">Tap</button></div>
+  <button id="metronomeBtn" class="mini">Metronome: Off</button>
+ </section>
+ <nav class="tabs" aria-label="Workspaces">
+  <button class="active" data-tab="arrange">Arrange</button><button data-tab="drums">Drum Machine</button><button data-tab="piano">Piano Roll</button><button data-tab="mixer">Console</button><button data-tab="browser">Browser</button>
+ </nav>
+ <section id="arrange" class="workspace">
+  <div class="mainpanel">
+   <div class="panel-head"><h2>ARRANGEMENT · SONG</h2><div><button id="addAudio">+ Audio</button> <button id="addInstrument">+ Instrument</button></div></div>
+   <div class="track-scroll">
+    <div class="track-head"><span>TRACK / CONTROLS</span><div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+    <div id="tracks"></div>
+   </div>
+   <div class="inspector" id="inspector"></div>
+  </div>
+  <aside class="sidepanel">
+   <div class="side-section"><h3>QUICK ACTIONS</h3><div class="side-buttons"><button id="recordTake">Record Take</button><button id="importAudio">Import Audio</button><button id="newProject">New Session</button><button id="saveCopy">Save Copy</button></div><input class="hidden" id="audioFile" type="file" accept="audio/*"></div>
+   <div class="side-section"><h3>VOCAL STARTER CHAIN</h3><p>Starter settings for a clean vocal workflow. These are controls for the current prototype, not studio-grade processing yet.</p><div class="control"><label>Input level</label><input type="range" min="0" max="100" value="75"></div><div class="control"><label>Reverb blend</label><input type="range" min="0" max="100" value="18"></div><div class="control"><label>Delay blend</label><input type="range" min="0" max="100" value="8"></div></div>
+   <div class="side-section"><h3>SESSION INFO</h3><p id="sessionInfo">4 tracks · 140 BPM · 44.1 kHz browser audio</p><p>Projects save in this browser on this device. Export a project file to back it up.</p></div>
+  </aside>
+ </section>
+ <section id="drums" class="panel hidden">
+  <div class="panel-head"><h2>STEP SEQUENCER</h2><span class="hint">16 steps · Synthesized drum sounds</span></div><div class="panel-body" id="drumRows"></div>
+ </section>
+ <section id="piano" class="panel hidden">
+  <div class="panel-head"><h2>PIANO ROLL</h2><span class="hint">Tap cells to add or remove notes · C major scale</span></div><div class="panel-body piano"><div id="pianoGrid" class="piano-grid"></div><p class="hint">Prototype synth voice: basic oscillator tones. More instrument presets and MIDI export are planned.</p></div>
+ </section>
+ <section id="mixer" class="panel hidden">
+  <div class="panel-head"><h2>CONSOLE · MIXER</h2><span class="hint">Channel level, pan, mute and solo</span></div><div class="panel-body"><div id="mixerChannels" class="mixer"></div></div>
+ </section>
+ <section id="browser" class="panel hidden">
+  <div class="panel-head"><h2>BROWSER · SESSION MEDIA</h2><button id="browseImport">Import Audio</button></div><div class="panel-body"><div id="mediaList" class="file-list"></div><p class="hint">Imported audio stays in this browser session. Save the project to keep arrangement data and export media separately for backup.</p></div>
+ </section>
+ <footer>STUDIO X PRO · Browser DAW prototype · Use headphones for monitoring. Microphone recording requires browser permission and a secure HTTPS website.</footer>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+const $=s=>document.querySelector(s);
+const state={
+ bpm:140,playing:false,recording:false,metronome:false,beat:0,selected:0,
+ tracks:[
+  {id:1,name:"Lead Vocal",type:"Audio",color:"#5de1e6",volume:.82,pan:0,mute:false,solo:false,clips:[]},
+  {id:2,name:"Adlibs",type:"Audio",color:"#a78bfa",volume:.78,pan:0,mute:false,solo:false,clips:[]},
+  {id:3,name:"Drums",type:"Drums",color:"#ffad5c",volume:.9,pan:0,mute:false,solo:false,clips:[]},
+  {id:4,name:"808",type:"Instrument",color:"#71e2a3",volume:.85,pan:0,mute:false,solo:false,clips:[]}
+ ],
+ patterns:{Kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],Snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],Hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],Clap:[0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0]},
+ notes:[],media:[],tapTimes:[]
+};
+let ctx=null, master=null, timer=null, micStream=null, mediaRecorder=null, recChunks=[], recStart=0, audioBuffers=[];
+const colors=["#5de1e6","#a78bfa","#ffad5c","#71e2a3","#ff718c","#f4d36c"];
+function audioInit(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination)}
+function setStatus(s){$("#status").textContent=s}
+function toast(s){let t=$("#toast");t.textContent=s;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2300)}
+function beep(freq=880,dur=.05,type="sine",gain=.12){audioInit();let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+dur)}
+function noise(dur=.18,amp=.3){audioInit();let n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*amp*(1-i/n);let s=ctx.createBufferSource();s.buffer=b;s.connect(master);s.start()}
+function drum(name){audioInit();if(name==="Kick"){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(145,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(42,ctx.currentTime+.14);g.gain.setValueAtTime(.9,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.28);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+.3)}else if(name==="Hat"){noise(.055,.18)}else if(name==="Snare"){noise(.16,.32);beep(180,.1,"triangle",.12)}else{noise(.13,.22);beep(330,.08,"triangle",.08)}}
+function synth(freq,dur=.2){audioInit();let o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=freq;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+dur)}
+function currentTrack(){return state.tracks.find(t=>t.id===state.selected)||state.tracks[0]}
+function saveLocal(){state.bpm=Number($("#bpm").value)||140;let safe={...state,media:state.media.map(m=>({name:m.name,kind:m.kind,trackId:m.trackId,clip:m.clip}))};try{localStorage.setItem("studioxpro-project",JSON.stringify(safe));setStatus("Saved on this device");toast("Project saved in this browser")}catch(e){toast("Storage full — export project backup")}}
+function exportProject(){let data=JSON.stringify({...state,media:state.media.map(m=>({name:m.name,kind:m.kind,trackId:m.trackId,clip:m.clip}))},null,2);download(new Blob([data],{type:"application/json"}),"studio-x-pro-project.json")}
+function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function renderTracks(){
+ $("#tracks").innerHTML=state.tracks.map((t,i)=>`<div class="track ${t.id===state.selected?'selected':''}" data-id="${t.id}"><div class="track-info"><input class="track-name" data-name="${t.id}" value="${esc(t.name)}"><div class="track-controls"><button class="mini ${t.mute?'active':''}" data-mute="${t.id}">M</button><button class="mini ${t.solo?'active':''}" data-solo="${t.id}">S</button><button class="mini" data-select="${t.id}">Edit</button></div></div><div class="track-lane">${t.clips.map(c=>`<div class="clip" title="${esc(c.name)}" style="left:${c.start/32*100}%;width:${Math.max(5,c.length/32*100)}%;background:${t.color}">${esc(c.name)}</div>`).join("")}</div></div>`).join("");
+ $("#tracks").querySelectorAll("[data-select]").forEach(b=>b.onclick=()=>{state.selected=+b.dataset.select;renderAll()});
+ $("#tracks").querySelectorAll("[data-mute]").forEach(b=>b.onclick=()=>{let t=state.tracks.find(x=>x.id==b.dataset.mute);t.mute=!t.mute;renderAll()});
+ $("#tracks").querySelectorAll("[data-solo]").forEach(b=>b.onclick=()=>{let t=state.tracks.find(x=>x.id==b.dataset.solo);t.solo=!t.solo;renderAll()});
+ $("#tracks").querySelectorAll("[data-name]").forEach(inp=>inp.onchange=()=>{let t=state.tracks.find(x=>x.id==inp.dataset.name);t.name=inp.value;renderAll()});
+ renderInspector();
+}
+function renderInspector(){let t=currentTrack();$("#inspector").innerHTML=`<div class="panel-head" style="padding:0 0 10px;border:0"><h2>INSPECTOR · ${esc(t.name)}</h2><span class="hint">${t.type} Track</span></div><div class="inspector-grid"><div class="control"><label>Volume <output>${Math.round(t.volume*100)}%</output></label><input id="trackVol" type="range" min="0" max="1" step=".01" value="${t.volume}"></div><div class="control"><label>Pan <output>${t.pan===0?'Center':t.pan<0?'Left':'Right'}</output></label><input id="trackPan" type="range" min="-1" max="1" step=".01" value="${t.pan}"></div></div>`;
+ $("#trackVol").oninput=e=>{t.volume=+e.target.value;e.target.previousElementSibling.querySelector("output").textContent=Math.round(t.volume*100)+"%";renderMixer()};
+ $("#trackPan").oninput=e=>{t.pan=+e.target.value;e.target.previousElementSibling.querySelector("output").textContent=t.pan===0?"Center":t.pan<0?"Left":"Right"};
+}
+function renderDrums(){$("#drumRows").innerHTML=Object.entries(state.patterns).map(([name,steps])=>`<div class="drum-row"><strong>${name}</strong><div class="step-grid">${steps.map((v,i)=>`<button class="step ${v?'on':''}" data-drum="${name}" data-step="${i}">${i+1}</button>`).join("")}</div></div>`).join("")+`<p class="hint">The sequencer plays synthesized drum voices directly in your browser.</p>`;
+ $("#drumRows").querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{let a=state.patterns[b.dataset.drum];a[+b.dataset.step]=a[+b.dataset.step]?0:1;b.classList.toggle("on",!!a[+b.dataset.step]);});
+}
+const scale=[["C5",523.25],["B4",493.88],["A4",440],["G4",392],["F4",349.23],["E4",329.63],["D4",293.66],["C4",261.63],["B3",246.94],["A3",220],["G3",196],["F3",174.61]];
+function renderPiano(){let s='<div class="key-label">NOTE</div>'+Array.from({length:16},(_,i)=>`<div class="key-label">${i+1}</div>`).join("");scale.forEach(([n,f])=>{s+=`<div class="key-label">${n}</div>`;for(let i=0;i<16;i++){let on=state.notes.some(x=>x.note===n&&x.step===i);s+=`<button class="piano-cell ${on?'on':''}" data-note="${n}" data-freq="${f}" data-nstep="${i}"></button>`}});$("#pianoGrid").innerHTML=s;
+ $("#pianoGrid").querySelectorAll("[data-nstep]").forEach(b=>b.onclick=()=>{let n=b.dataset.note,step=+b.dataset.nstep,idx=state.notes.findIndex(x=>x.note===n&&x.step===step);if(idx>=0)state.notes.splice(idx,1);else{state.notes.push({note:n,step,freq:+b.dataset.freq});synth(+b.dataset.freq)}renderPiano()});
+}
+function renderMixer(){$("#mixerChannels").innerHTML=state.tracks.map(t=>`<div class="channel"><b>${esc(t.name)}</b><div class="meter"><div class="meter-fill" style="height:${t.mute?0:Math.max(5,t.volume*90)}%"></div></div><input aria-label="${esc(t.name)} volume" data-mix="${t.id}" type="range" min="0" max="1" step=".01" value="${t.volume}"><p class="hint">${Math.round(t.volume*100)}% · ${t.pan===0?'C':t.pan<0?'L':'R'}</p><button class="mini ${t.mute?'active':''}" data-mm="${t.id}">Mute</button> <button class="mini ${t.solo?'active':''}" data-ms="${t.id}">Solo</button></div>`).join("");
+ $("#mixerChannels").querySelectorAll("[data-mix]").forEach(e=>e.oninput=()=>{let t=state.tracks.find(x=>x.id==e.dataset.mix);t.volume=+e.value;renderMixer()});
+ $("#mixerChannels").querySelectorAll("[data-mm]").forEach(e=>e.onclick=()=>{let t=state.tracks.find(x=>x.id==e.dataset.mm);t.mute=!t.mute;renderMixer()});
+ $("#mixerChannels").querySelectorAll("[data-ms]").forEach(e=>e.onclick=()=>{let t=state.tracks.find(x=>x.id==e.dataset.ms);t.solo=!t.solo;renderMixer()});
+}
+function renderMedia(){$("#mediaList").innerHTML=state.media.length?state.media.map((m,i)=>`<div class="file-item"><span>♫ ${esc(m.name)}</span><span><button class="mini" data-media-play="${i}">Play</button> <button class="mini" data-media-add="${i}">Add to track</button></span></div>`).join(""):'<p class="hint">No imported or recorded audio yet. Use Import Audio or Record Take.</p>';
+ $("#mediaList").querySelectorAll("[data-media-play]").forEach(b=>b.onclick=()=>playMedia(state.media[+b.dataset.mediaPlay]));
+ $("#mediaList").querySelectorAll("[data-media-add]").forEach(b=>b.onclick=()=>addMediaClip(+b.dataset.mediaAdd));
+}
+function renderAll(){renderTracks();renderDrums();renderPiano();renderMixer();renderMedia();$("#sessionInfo").textContent=`${state.tracks.length} tracks · ${state.bpm} BPM · browser audio`;$("#bpm").value=state.bpm}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTrack(type){let id=Math.max(0,...state.tracks.map(t=>t.id))+1;state.tracks.push({id,name:type+" "+(state.tracks.filter(t=>t.type===type).length+1),type,color:colors[(id-1)%colors.length],volume:.8,pan:0,mute:false,solo:false,clips:[]});state.selected=id;renderAll()}
+function playMedia(m){if(!m)return;let a=new Audio(m.url);a.play().catch(()=>toast("Tap again to allow audio playback"))}
+function addMediaClip(i){let m=state.media[i],t=currentTrack();if(!m)return;t.clips.push({name:m.name,start:state.beat,length:8,mediaIndex:i});renderTracks();toast("Added audio region to "+t.name)}
+async function importFiles(files){for(let f of files){let url=URL.createObjectURL(f);state.media.push({name:f.name,url,kind:"imported",file:f});}renderMedia();toast(files.length+" audio file(s) imported")}
+async function startRecord(){
+ try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("This browser does not support microphone recording.");return}
+ micStream=await navigator.mediaDevices.getUserMedia({audio:true});recChunks=[];let mime=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"audio/mp4";mediaRecorder=new MediaRecorder(micStream,MediaRecorder.isTypeSupported(mime)?{mimeType:mime}:undefined);
+ mediaRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+ mediaRecorder.onstop=()=>{let blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"}),url=URL.createObjectURL(blob),name="Vocal Take "+new Date().toLocaleTimeString();state.media.push({name,url,kind:"recording",blob});let t=currentTrack();t.clips.push({name,start:state.beat,length:8,mediaIndex:state.media.length-1});micStream?.getTracks().forEach(x=>x.stop());micStream=null;renderAll();setStatus("Take recorded");toast("Recording saved in this session")};
+ mediaRecorder.start();state.recording=true;$("#recordBtn").textContent="■ Stop Recording";$("#recordTake").textContent="Stop Recording";setStatus("Recording microphone…");
+ }catch(e){toast("Microphone permission blocked. Use HTTPS and allow microphone access.");setStatus("Mic unavailable")}
+}
+function stopRecord(){if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop();state.recording=false;$("#recordBtn").textContent="● Record";$("#recordTake").textContent="Record Take"}
+function tick(){let beatDur=60/state.bpm/4;state.beat+=.25;let step=Math.floor((state.beat*4)%16);Object.entries(state.patterns).forEach(([name,arr])=>{if(arr[step]){let solo=state.tracks.some(t=>t.solo);let drumTrack=state.tracks.find(t=>t.type==="Drums");if(!drumTrack?.mute&&(!solo||drumTrack?.solo))drum(name)}});if(state.metronome&&step%4===0)beep(step===0?1200:800,.025,"square",.035);let sec=state.beat*60/state.bpm;$("#clock").textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}.${Math.floor((sec%1)*10)}`}
+function play(){audioInit();ctx.resume();if(state.playing)return;state.playing=true;$("#playBtn").textContent="Ⅱ Pause";timer=setInterval(tick,60000/state.bpm/4);setStatus("Playing")}
+function stop(){state.playing=false;clearInterval(timer);timer=null;$("#playBtn").textContent="▶ Play";state.beat=0;$("#clock").textContent="00:00.0";setStatus("Stopped")}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["arrange","drums","piano","mixer","browser"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab))});
+$("#playBtn").onclick=()=>state.playing?(state.playing=false,clearInterval(timer),$("#playBtn").textContent="▶ Play",setStatus("Paused")):play();
+$("#stopBtn").onclick=stop;$("#recordBtn").onclick=()=>state.recording?stopRecord():startRecord();$("#recordTake").onclick=()=>state.recording?stopRecord():startRecord();
+$("#bpm").onchange=e=>{state.bpm=Math.max(40,Math.min(240,+e.target.value||140));if(state.playing){clearInterval(timer);timer=setInterval(tick,60000/state.bpm/4)}$("#sessionInfo").textContent=`${state.tracks.length} tracks · ${state.bpm} BPM · browser audio`};
+$("#metronomeBtn").onclick=()=>{state.metronome=!state.metronome;$("#metronomeBtn").textContent="Metronome: "+(state.metronome?"On":"Off");$("#metronomeBtn").classList.toggle("active",state.metronome)};
+$("#tapBtn").onclick=()=>{let n=performance.now();state.tapTimes.push(n);state.tapTimes=state.tapTimes.slice(-5);if(state.tapTimes.length>1){let d=[];for(let i=1;i<state.tapTimes.length;i++)d.push(state.tapTimes[i]-state.tapTimes[i-1]);state.bpm=Math.round(60000/(d.reduce((a,b)=>a+b,0)/d.length));$("#bpm").value=state.bpm}};
+$("#addAudio").onclick=()=>addTrack("Audio");$("#addInstrument").onclick=()=>addTrack("Instrument");$("#importAudio").onclick=$("#browseImport").onclick=()=>$("#audioFile").click();$("#audioFile").onchange=e=>importFiles(e.target.files);
+$("#saveBtn").onclick=saveLocal;$("#saveCopy").onclick=exportProject;$("#exportProjectBtn").onclick=exportProject;
+$("#newProject").onclick=()=>{if(confirm("Start a fresh session? Export your current project first if you need a backup.")){state.tracks=[];state.selected=0;addTrack("Audio");state.media=[];renderAll()}};
+function restore(){try{let s=JSON.parse(localStorage.getItem("studioxpro-project"));if(s){state.bpm=s.bpm||140;state.tracks=s.tracks||state.tracks;state.patterns=s.patterns||state.patterns;state.notes=s.notes||[];state.selected=state.tracks[0]?.id||0;$("#bpm").value=state.bpm}}catch(e){}}
+restore();renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
