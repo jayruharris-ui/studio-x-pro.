@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d14">
+<meta name="theme-color" content="#202226">
 <meta name="description" content="STUDIO X PRO — make beats, record vocals and build tracks in your browser.">
 <link rel="manifest" href="manifest.webmanifest">
 <title>STUDIO X PRO</title>
@@ -31,12 +31,32 @@ footer{color:#64778d;text-align:center;font-size:10px;padding:14px}
 .hidden{display:none!important}.hint{color:var(--muted);font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#213449;border:1px solid #45617b;padding:10px 14px;border-radius:10px;z-index:20;box-shadow:0 8px 30px #0008}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.sidepanel{position:static}.track-head,.track{grid-template-columns:105px minmax(450px,1fr)}.track-name{font-size:11px}.track-info{width:100px}.track-scroll{overflow-x:auto}.sidepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side-section{border-right:1px solid var(--line)}}
 @media(max-width:560px){header{padding:10px}.status{display:none}main{padding:8px}.transport{gap:6px}.transport button{padding:8px 10px}.workspace{gap:8px}.sidepanel{grid-template-columns:1fr}.inspector-grid{grid-template-columns:1fr 1fr}.track-head,.track{grid-template-columns:92px minmax(450px,1fr);padding-left:7px;padding-right:7px}.track-info{width:88px}.brand b{font-size:13px}}
+
+/* STUDIO X PRO 2.0 — workstation redesign */
+:root{--bg:#202226;--panel:#292c31;--panel2:#33373e;--line:#41464e;--text:#e5e7e9;--muted:#a1a6ad;--cyan:#e6a34a;--violet:#9a8ac7;--orange:#e6a34a;--green:#8dbb9a;--red:#d96b6b}
+*{box-sizing:border-box}body{background:#202226;color:var(--text);font:13px/1.35 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{background:linear-gradient(#3b3f46,#30343a);border:1px solid #50555e;border-radius:4px;padding:7px 10px;color:#e6e8eb;box-shadow:0 1px 0 #ffffff0a inset}button:hover{border-color:#818891}button.primary{background:linear-gradient(#e9b66e,#c88a3e);color:#1d2024;border:1px solid #efc27e;text-shadow:none}button.record{background:#4a2d31;color:#ff9a9a;border-color:#8a4c52}button.active{background:#4b5058;border-color:var(--orange);color:#ffd59a;box-shadow:0 0 0 1px #e6a34a33 inset}
+input[type=text],input[type=number],select{background:#1c1f23;border:1px solid #4b5058;border-radius:3px;color:#eee}input[type=range]{accent-color:var(--orange)}
+header{height:54px;padding:7px 14px;background:#292c31;border-bottom:1px solid #111316;box-shadow:0 1px 0 #ffffff0a;gap:18px}
+.brand{gap:9px;min-width:185px}.logo{width:30px;height:30px;border-radius:5px;background:linear-gradient(145deg,#e9b66e,#bd7d34);color:#25272a;font-size:19px}.brand b{font-size:14px;letter-spacing:1.3px}.brand small{font-size:9px;letter-spacing:1.5px;color:#aeb2b8}
+.project-meta{display:flex;gap:17px;color:#c2c6cb;font-size:12px;flex:1}.header-actions{gap:6px}.header-actions button{font-size:11px}.status{font-size:10px}
+main{max-width:none;padding:0;gap:0;display:flex;flex-direction:column;min-height:calc(100vh - 54px)}
+.transport{border:0;border-bottom:1px solid #141619;border-radius:0;background:#33373d;padding:8px 14px;gap:7px;min-height:55px}.transport button{min-width:34px}.transport .time{color:#f0c17f;font-size:13px;margin:0 8px}.bpm{background:#24272c;border:1px solid #4a4f57;border-radius:4px;padding:4px 7px}.bpm label{font-size:10px;color:#b8bdc3}.bpm input{width:55px;border:0;background:transparent;font-weight:800;color:#f1c17e}.tabs{padding:0 12px;background:#292c31;border-bottom:1px solid #111316;gap:2px;overflow-x:auto}.tabs button{border:0;border-radius:0;background:transparent;padding:11px 14px;color:#aeb3ba;border-bottom:2px solid transparent;font-size:11px}.tabs button.active{background:#383c43;color:#f0c17f;border-bottom-color:#e6a34a;box-shadow:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:0;align-items:stretch;flex:1;min-height:480px}.mainpanel,.sidepanel,.panel{background:#25282d;border:0;border-radius:0;overflow:hidden}.mainpanel{border-right:1px solid #111316}.panel-head{background:#30343a;padding:9px 12px;border-bottom:1px solid #17191c;min-height:40px}.panel-head h2{font-size:10px;letter-spacing:1.2px;color:#d9dde1}.panel-head button{font-size:10px}.arrange-tools{display:flex;align-items:center;gap:7px}.track-head{background:#2d3036;grid-template-columns:165px minmax(550px,1fr);padding:8px 10px;border-bottom:1px solid #16181b;color:#aeb4bb}.ruler{grid-template-columns:repeat(8,1fr);font-size:10px}.track{grid-template-columns:165px minmax(550px,1fr);min-height:73px;padding:7px 10px;background:#26292e;border-bottom:1px solid #3a3e45;gap:8px}.track:nth-child(even){background:#292c31}.track.selected{background:#3a3c40}.track-info{gap:5px}.track-name{background:#1e2125;border:1px solid #454a52;border-radius:3px;color:#eceef0;font-size:11px;padding:6px}.track-controls{gap:3px}.mini{border-radius:3px;padding:3px 7px;font-size:9px}.track-lane{min-height:58px;border-radius:2px;gap:1px;background:repeating-linear-gradient(90deg,#ffffff04 0 calc(12.5% - 1px),#ffffff13 calc(12.5% - 1px) 12.5%),#202328;overflow:hidden}.clip{top:7px;height:43px;border-radius:3px;border:1px solid #ffffff35;font-size:10px;box-shadow:0 1px 2px #0008}
+.inspector{background:#2d3036;border-top:1px solid #17191c;padding:10px 13px}.inspector .panel-head{background:transparent}.inspector-grid{gap:18px}.control label{font-size:9px;color:#b5bac1}.control output{color:#f0c17f}
+.sidepanel{position:static;display:flex;flex-direction:column;background:#2a2d32;border-left:1px solid #141619}.side-section{padding:12px;border-bottom:1px solid #17191c}.side-section h3{font-size:9px;color:#e4b16e;letter-spacing:1.3px}.side-section p{font-size:10px;line-height:1.5;color:#aeb4bc}.side-buttons{grid-template-columns:1fr 1fr}.side-buttons button{font-size:10px;padding:8px 5px}.side-section .control{margin-top:9px}
+.panel{background:#25282d;flex:1}.panel-body{padding:14px}.step-grid{gap:3px}.step{height:48px;border-radius:3px;background:#3a3e45;color:#c1c6cc;border:1px solid #4a4f57}.step:nth-child(4n+1){border-left:2px solid #e6a34a}.step.on{background:#d99a4e;color:#211d17;border-color:#f0bd78}.drum-row{grid-template-columns:95px minmax(0,1fr);margin:12px 0}.mixer{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px}.channel{background:#30343a;border:1px solid #15171a;border-radius:4px;padding:10px}.meter{background:#1c1f23;border-radius:2px}.channel input[type=range]{accent-color:#d8a25d}.piano-grid{min-width:650px}.key-label{background:#34383f;border-color:#17191c;color:#c8cdd3}.piano-cell{background:#24272c;border-color:#383d45}.piano-cell.on{background:#a78cce}.file-item{background:#30343a;border:1px solid #17191c;border-radius:3px}.toast{background:#343941;border:1px solid #777f89;border-radius:4px}footer{background:#202226;color:#7f858d;border-top:1px solid #141619}
+@media(min-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 260px}.track-head,.track{grid-template-columns:180px minmax(700px,1fr)}.track-scroll{overflow-x:auto}}
+@media(max-width:850px){header{gap:8px}.project-meta{display:none}.workspace{grid-template-columns:1fr}.sidepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #141619}.side-section{border-right:1px solid #17191c}.track-head,.track{grid-template-columns:110px minmax(550px,1fr)}.track-info{width:105px}.track-scroll{overflow-x:auto}}
+@media(max-width:560px){header{height:50px;padding:6px 9px}.brand{min-width:0}.brand b{font-size:12px}.brand small{font-size:8px}.header-actions .status{display:none}.header-actions button{padding:7px 8px;font-size:10px}main{min-height:calc(100vh - 50px)}.transport{padding:7px;gap:5px}.transport button{padding:7px 8px}.transport .time{min-width:55px;margin:0 2px;font-size:11px}.bpm{gap:4px;padding:3px 5px}.bpm input{width:43px}.tabs{padding:0 5px}.tabs button{padding:10px 9px;font-size:10px}.workspace{min-height:0}.track-head,.track{grid-template-columns:98px minmax(520px,1fr);padding-left:7px;padding-right:7px}.track-info{width:93px}.sidepanel{grid-template-columns:1fr}.side-section{border-right:0}.inspector-grid{grid-template-columns:1fr 1fr}.panel-head{padding:8px}.arrange-tools .hint{display:none}}
+
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">X</div><div><b>STUDIO X PRO</b><small>WEB MUSIC WORKSTATION</small></div></div>
- <div class="header-actions"><span class="status" id="status">Ready · Local session</span><button id="saveBtn">Save</button><button class="primary" id="exportProjectBtn">Export</button></div>
+ <div class="brand"><div class="logo">X</div><div><b>STUDIO X PRO</b><small>SONG · UNTITLED</small></div></div>
+ <div class="project-meta"><span>File</span><span>Edit</span><span>Song</span><span>Track</span><span>View</span><span>Help</span></div>
+ <div class="header-actions"><span class="status" id="status">Ready · Local session</span><button id="saveBtn">Save</button><button class="primary" id="exportProjectBtn">Export Mix</button></div>
 </header>
 <main>
  <section class="transport">
@@ -46,11 +66,11 @@ footer{color:#64778d;text-align:center;font-size:10px;padding:14px}
   <button id="metronomeBtn" class="mini">Metronome: Off</button>
  </section>
  <nav class="tabs" aria-label="Workspaces">
-  <button class="active" data-tab="arrange">Arrange</button><button data-tab="drums">Drum Machine</button><button data-tab="piano">Piano Roll</button><button data-tab="mixer">Console</button><button data-tab="browser">Browser</button>
+  <button class="active" data-tab="arrange">◫ Arrange</button><button data-tab="drums">▦ Drum Editor</button><button data-tab="piano">▤ Piano Roll</button><button data-tab="mixer">▥ Console</button><button data-tab="browser">▣ Browser</button>
  </nav>
  <section id="arrange" class="workspace">
   <div class="mainpanel">
-   <div class="panel-head"><h2>ARRANGEMENT · SONG</h2><div><button id="addAudio">+ Audio</button> <button id="addInstrument">+ Instrument</button></div></div>
+   <div class="panel-head"><h2>ARRANGEMENT</h2><div class="arrange-tools"><span class="hint">Snap  ·  Bar</span><button id="addAudio">＋ Audio</button> <button id="addInstrument">＋ Instrument</button></div></div>
    <div class="track-scroll">
     <div class="track-head"><span>TRACK / CONTROLS</span><div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
     <div id="tracks"></div>
@@ -75,7 +95,7 @@ footer{color:#64778d;text-align:center;font-size:10px;padding:14px}
  <section id="browser" class="panel hidden">
   <div class="panel-head"><h2>BROWSER · SESSION MEDIA</h2><button id="browseImport">Import Audio</button></div><div class="panel-body"><div id="mediaList" class="file-list"></div><p class="hint">Imported audio stays in this browser session. Save the project to keep arrangement data and export media separately for backup.</p></div>
  </section>
- <footer>STUDIO X PRO · Browser DAW prototype · Use headphones for monitoring. Microphone recording requires browser permission and a secure HTTPS website.</footer>
+ <footer>STUDIO X PRO · Browser workstation · Microphone recording requires browser permission and HTTPS.</footer>
 </main>
 <div id="toast" class="toast hidden"></div>
 <script>
